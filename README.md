@@ -1,16 +1,21 @@
-## Hi there 👋
+# Bear Sarile's portfolio
 
-<!--
-**BearSarile/BearSarile** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+The source of [bearsarile.github.io](https://bearsarile.github.io/), a plain HTML, CSS and JavaScript site hosted on GitHub Pages. There is no build step: open `index.html` in a browser to see it.
 
-Here are some ideas to get you started:
+## Change a game
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+All the games are in `js/games.js`, and the comments there explain each field. `GAMES` holds the ones with a full section, and `MORE_PROJECTS` holds the smaller entries. The work timeline is in `js/experience.js`.
+
+To add screenshots, put the image files in `assets/<game id>/` and list them under `screenshots`, with their pixel dimensions in `size`. To give a new game its own colours, add a line for its id near the top of `css/styles.css`.
+
+## Files
+
+- `index.html`: name, introduction and contact links
+- `js/games.js`: the games
+- `js/experience.js`: the work timeline
+- `js/main.js`: builds the page from those lists
+- `css/styles.css`: styles and colours
+- `assets/`: screenshots and the site icon
+- `fonts/`: Gabarito and Instrument Sans, with their licences
+
+The code is under the MIT License. Game names and artwork belong to their respective owners.

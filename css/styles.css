@@ -1,0 +1,152 @@
+@font-face {
+  font-family: Gabarito;
+  src: url(../fonts/gabarito.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(../fonts/instrument-sans.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #17201f;
+  --gutter: max(20px, calc((100vw - 1160px) / 2));
+}
+
+/* Each game has its own ground and text colour. */
+#spongebob-bubblepop { --ground: #ffd22e; --text: #1d1a08; }
+#potion-punch-2      { --ground: #5a2a82; --text: #fff; }
+#grave-mania-2       { --ground: #17443f; --text: #eefbe9; }
+#grave-mania         { --ground: #0f302d; --text: #eefbe9; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.55 "Instrument Sans", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: Gabarito, "Instrument Sans", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3rem, 9vw, 6rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+h3 { font-size: 1.6rem; }
+
+p { margin: 0; max-width: 58ch; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.intro { padding: clamp(32px, 5vw, 64px) var(--gutter); }
+.lead { margin-top: 16px; font-size: 1.25rem; max-width: 44ch; }
+
+nav, .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+nav { margin-top: 16px; }
+nav a, .links a { display: inline-block; padding: 10px 0; font-weight: 600; }
+
+section { padding: clamp(40px, 6vw, 80px) var(--gutter); }
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px clamp(32px, 6vw, 88px);
+  background: var(--ground);
+  color: var(--text);
+}
+.text { display: grid; gap: 16px; align-content: start; }
+.text ul { margin: 0; padding-left: 1.2em; max-width: 58ch; }
+.text li + li { margin-top: 6px; }
+
+.links a {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--ground);
+  text-decoration: none;
+}
+.links { gap: 12px; }
+.links a:hover { text-decoration: underline; }
+
+dl { margin: 0; align-self: start; }
+dl div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+dd { margin: 0; font-weight: 600; }
+
+.shots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 16px;
+}
+.shots button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+.more { --ground: #fff; --text: var(--ink); }
+#project-list, #job-list { margin: 32px 0 0; padding: 0; list-style: none; }
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 6vw, 88px);
+}
+#project-list li { display: grid; gap: 10px; align-content: start; scroll-margin-top: 24px; }
+.credit { font-weight: 600; }
+
+.experience { background: #efe6f7; }
+#job-list > li {
+  display: grid;
+  grid-template-columns: 13em minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px clamp(24px, 4vw, 56px);
+  padding: 22px 0;
+  border-top: 1px solid #c9b6da;
+}
+#job-list ul { margin: 0; padding: 0; list-style: none; }
+#job-list ul a { display: inline-block; padding: 3px 0; }
+.dates { font-variant-numeric: tabular-nums; }
+
+footer { padding: 28px var(--gutter); font-size: 0.9rem; }
+
+dialog { padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; }
+dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+dialog img { display: block; max-width: 94vw; max-height: 84vh; margin: auto; border-radius: 14px; }
+dialog button {
+  display: block;
+  margin: 0 0 10px auto;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  #project-list { grid-template-columns: minmax(0, 1fr); }
+  #job-list > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .shots {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+  }
+  .shots button { flex: 0 0 56vw; max-width: 260px; scroll-snap-align: start; }
+  .shots.wide button { flex-basis: 78vw; max-width: 420px; }
+}
