@@ -71,7 +71,11 @@ const GAMES = [
       ["Publisher", "Big Fish Games"],
       ["Tools", "Unity, C#"],
     ],
-    built: [],
+    built: [
+      "Cutscene systems",
+      "Performance optimization",
+      "Visual polish and general bug fixing",
+    ],
     links: [["Steam", "https://store.steampowered.com/app/514770/Grave_Mania_Pandemic_Pandemonium/"]],
     size: [1024, 768],
     screenshots: [
@@ -91,7 +95,11 @@ const GAMES = [
       ["Publisher", "Big Fish Games"],
       ["Tools", "Unity, C#"],
     ],
-    built: [],
+    built: [
+      "Cutscene systems",
+      "Performance optimization",
+      "Visual polish and general bug fixing",
+    ],
     links: [["Steam", "https://store.steampowered.com/app/465970/Grave_Mania_Undead_Fever/"]],
     size: [1024, 768],
     screenshots: [
